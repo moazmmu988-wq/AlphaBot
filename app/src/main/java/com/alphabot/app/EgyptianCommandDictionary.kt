@@ -1,22 +1,41 @@
 package com.alphabot.app
 
-class EgyptianCommandDictionary {
+import android.content.Context
+import android.content.Intent
 
-    private val commands = mapOf(
-        "افتح الواي فاي" to "جاري تنفيذ أمرك يا باشا وفتح الواي فاي حالاً.",
-        "قفل الواي فاي" to "أمرك يا غالي، جاري إغلاق الواي فاي.",
-        "عامل إيه" to "أنا تمام التمام يا باشا، جاهز أخدمك في أي وقت أوفلاين.",
-        "اسمك إيه" to "أنا AlphaBot، مساعدك الشخصي السيبراني الخارق.",
-        "اضاءة الشاشة" to "حاضر يا باشا، جاري ضبط إضاءة الشاشة."
-    )
+class EgyptianCommandDictionary(private val context: Context) {
 
-    fun findCommand(query: String): String? {
+    fun findAndExecuteCommand(query: String): String {
         val cleanQuery = query.trim()
-        for ((key, value) in commands) {
-            if (cleanQuery.contains(key, ignoreCase = true)) {
-                return value
+
+        return when {
+            cleanQuery.contains("افتح يوتيوب", ignoreCase = true) -> {
+                openApp("com.google.android.youtube")
+                "جاري فتح يوتيوب يا باشا."
             }
+            cleanQuery.contains("افتح واتساب", ignoreCase = true) -> {
+                openApp("com.whatsapp")
+                "أمرك يا غالي، جاري فتح الواتساب."
+            }
+            cleanQuery.contains("افتح المتصفح", ignoreCase = true) || cleanQuery.contains("جوجل", ignoreCase = true) -> {
+                openApp("com.android.chrome")
+                "حاضر، فتحت جوجل كروم."
+            }
+            cleanQuery.contains("عامل إيه", ignoreCase = true) -> "أنا تمام التمام وشغال في الخلفية لأمرك يا باشا."
+            cleanQuery.contains("اسمك إيه", ignoreCase = true) -> "أنا AlphaBot، مساعدك السيبراني الذكي."
+            else -> "يا باشا أنا سامعك بس محتاج تدربني أكتر على الأمر ده أوفلاين!"
         }
-        return null
+    }
+
+    private fun openApp(packageName: String) {
+        try {
+            val intent = context.packageManager.getLaunchIntentForPackage(packageName)
+            if (intent != null) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(intent)
+            }
+        } catch (e: Exception) {
+            // تجاهل الخطأ في حال عدم تثبيت التطبيق المستهدف
+        }
     }
 }
