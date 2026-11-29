@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0A0C"
+    android:padding="24dp">
+
+    <!-- شريط العلوي (الحالة والهوية) -->
+    <LinearLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ALPHA BOT"
+            android:textColor="#00FF66"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.2" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_glow_circle"
+            android:padding="6dp"
+            android:src="@android:drawable/ic_menu_manage" />
+    </LinearLayout>
+
+    <!-- منطقة الشات والردود الذكية (مكان تفاعل الـ AI) -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/centerControlLayout"
+        android:layout_below="@id/headerLayout"
+        android:layout_marginVertical="20dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <!-- فقاعة رد المساعد الافتراضي -->
+            <TextView
+                android:id="@+id/tvResponse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chat_bubble"
+                android:padding="16dp"
+                android:text="أهلاً بيك يا باشا، أنا AlphaBot معاك وسامعك.. امرني؟"
+                android:textColor="#E0E0E0"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- منطقة التحكم المركزي والزر الفاجر في المنتصف -->
+    <RelativeLayout
+        android:id="@+id/centerControlLayout"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_alignParentBottom="true"
+        android:gravity="center">
+
+        <!-- تأثير الهالة المضيئة خلف زر الـ A -->
+        <View
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_centerInParent="true"
+            android:background="@drawable/bg_neon_glow" />
+
+        <!-- زر الميكروفون الأساسي الأيقوني (حرف الـ A الفاجر) -->
+        <Button
+            android:id="@+id/btnListen"
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:layout_centerInParent="true"
+            android:background="@drawable/bg_ai_button"
+            android:text="A"
+            android:textColor="#00FF66"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:elevation="12dp" />
+
+    </RelativeLayout>
+
+</RelativeLayout>
