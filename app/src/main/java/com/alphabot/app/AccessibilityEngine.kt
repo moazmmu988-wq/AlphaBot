@@ -4,12 +4,9 @@ import android.accessibilityservice.AccessibilityService
 import android.view.accessibility.AccessibilityEvent
 
 class AccessibilityEngine : AccessibilityService() {
-
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        // مراقبة أحداث الشاشة وحقن الأوامر النظامية
+        // مراقبة أحداث الشاشة والعمل في الخلفية بصمت
     }
 
-    override fun onInterrupt() {
-        // التعامل مع توقف الخدمة
-    }
+    override fun onInterrupt() {}
 }
